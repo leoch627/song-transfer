@@ -107,17 +107,12 @@ class ApiError extends Error {
     super(message);
   }
 }
-async function api<T>(
-  url: string,
-  body?: unknown,
-  signal?: AbortSignal,
-): Promise<T> {
+async function api<T>(url: string, body?: unknown): Promise<T> {
   const response = await fetch(url, {
     method: body === undefined ? "GET" : "POST",
     headers:
       body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal,
   });
   const data = await response.json();
   if (!response.ok)
@@ -616,7 +611,6 @@ export default function TransferApp() {
     stop.current = false;
     setBusy("match");
     setMessage(null);
-    controller.current = new AbortController();
     try {
       for (let index = 0; index < matches.length; index++) {
         if (stop.current) break;
@@ -635,7 +629,6 @@ export default function TransferApp() {
     } finally {
       working.current = false;
       setBusy(null);
-      controller.current = null;
     }
   }
   function pauseMatching() {
