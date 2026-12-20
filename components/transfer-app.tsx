@@ -128,11 +128,10 @@ async function api<T>(
     );
   return data;
 }
-function SpotifyMark({ className = "" }: { className?: string }) {
+function SpotifyMark() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={className}
       fill="currentColor"
       aria-hidden="true"
     >
