@@ -52,12 +52,12 @@ export function useTaskQueue(options: Options) {
   const saveChain = useRef<Promise<void>>(Promise.resolve());
   const loading = useRef(false);
 
-  const save = useCallback(async (override?: Partial<TaskWorkspace>) => {
+  const save = useCallback(async () => {
     const current = state.current;
     if (!current.id || baseline.current?.id !== current.id) return;
     const id = current.id,
       matches = current.matches,
-      workspace = { ...current.workspace, ...override };
+      workspace = current.workspace;
     const run = async () => {
       const previous = baseline.current;
       if (previous?.id !== id) return;
